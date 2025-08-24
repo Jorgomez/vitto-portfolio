@@ -1,0 +1,138 @@
+/* ===== HERO COMPONENT ===== */
+.hero {
+    
+  position: absolute;
+  display: flex;
+  left: 0;
+  top: 30%;
+  width: 50%;
+  z-index: 10;
+  padding: var(--spacing-xl);
+  transform: translateY(-50%);
+  justify-content: center;
+}
+
+.hero-content {
+    
+  max-width: 600px;
+  padding: var(--spacing-md);
+  
+}
+
+.hero-title {
+  color: white;
+  font-family: var(--font-secondary);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 var(--spacing-sm) 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: -1px;
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideInLeft 1s ease-out 0.3s forwards;
+}
+
+.hero-subtitle {
+    text-align:     end;
+  color: var(--color-accent);
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideInLeft 1s ease-out 0.6s forwards;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Efecto de typing en el título */
+.hero-subtitle::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.3em;
+  background-color: var(--color-accent);
+  margin-left: 5px;
+  animation: blink 1s infinite;
+  animation-delay: 1.3s;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero {
+    width: 60%;
+    padding: var(--spacing-lg);
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    width: 100%;
+    top: 25%;
+    padding: var(--spacing-md);
+    text-align: center;
+  }
+  
+  .hero-content {
+    max-width: 100%;
+    padding: var(--spacing-md);
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    top: 20%;
+    padding: var(--spacing-sm);
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+} 
